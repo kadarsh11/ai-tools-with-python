@@ -21,7 +21,7 @@ To run the API locally with hot-reloading (changes to code reflect immediately):
 ```bash
 docker-compose up --build
 ```
-The API serves at `http://localhost:8000`.
+The API serves at `http://localhost:8001`.
 
 ### Production Deployment
 For production, you can run the Docker container in detached mode. The `docker-compose.yml` is already configured for a basic setup.
@@ -49,7 +49,7 @@ docker-compose up --build -d
 curl -X POST -H "Content-Type: application/json" \
      -H "x-api-key: super-secret-key-123" \
      -d '{"url":"https://www.youtube.com/watch?v=qYNweeDHiyU"}' \
-     http://localhost:8000/get_video_info
+     http://localhost:8001/get_video_info
 ```
 
 **Security**:

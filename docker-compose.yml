@@ -4,9 +4,12 @@ services:
   api:
     build: .
     ports:
-      - "8000:8000"
+      - "8001:8001"
+    expose:
+      - "8001"
     volumes:
       - ./:/app
     environment:
       - FLASK_DEBUG=1
       - API_SECRET_KEY=super-secret-key-123
+      - PORT=8001

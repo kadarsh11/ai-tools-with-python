@@ -18,7 +18,8 @@ def get_video_info():
             return jsonify({"error": "Missing 'url' in request body"}), 200
 
         video_url = data['url']
-        result = get_youtube_info(video_url)
+        with_proxy = data.get('withProxy', False)  # Default to False
+        result = get_youtube_info(video_url, with_proxy=with_proxy)
         
         return jsonify(result), 200
     except Exception as e:

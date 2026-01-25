@@ -13,3 +13,7 @@ services:
       - FLASK_DEBUG=1
       - API_SECRET_KEY=super-secret-key-123
       - PORT=8001
+      # Optional: Webshare proxy credentials to avoid IP bans
+      # Uncomment and set your credentials to enable proxy
+      - WEBSHARE_PROXY_USERNAME=zljkznlb-rotate
+      - WEBSHARE_PROXY_PASSWORD=7u4cnatl1zzy

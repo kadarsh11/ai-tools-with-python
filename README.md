@@ -40,15 +40,28 @@ docker-compose up --build -d
 **Request Body**:
 ```json
 {
-  "url": "https://www.youtube.com/watch?v=VIDEO_ID"
+  "url": "https://www.youtube.com/watch?v=VIDEO_ID",
+  "withProxy": false
 }
 ```
 
-**Example Request**:
+**Parameters**:
+- `url` (required): YouTube video URL
+- `withProxy` (optional): Set to `true` to use Webshare proxy. Defaults to `false`.
+
+**Example Request (without proxy)**:
 ```bash
 curl -X POST -H "Content-Type: application/json" \
      -H "x-api-key: super-secret-key-123" \
      -d '{"url":"https://www.youtube.com/watch?v=qYNweeDHiyU"}' \
+     http://localhost:8001/get_video_info
+```
+
+**Example Request (with proxy)**:
+```bash
+curl -X POST -H "Content-Type: application/json" \
+     -H "x-api-key: super-secret-key-123" \
+     -d '{"url":"https://www.youtube.com/watch?v=qYNweeDHiyU", "withProxy": true}' \
      http://localhost:8001/get_video_info
 ```
 
@@ -82,6 +95,28 @@ The API requires an `x-api-key` header. The key is configured via the `API_SECRE
   "transcript_error": null
 }
 ```
+
+## Proxy Configuration (Optional)
+
+To avoid IP bans when fetching transcripts, you can configure a Webshare proxy. The proxy is **only used when explicitly requested** via the `withProxy` parameter in the request body.
+
+### Setup Webshare Proxy
+
+1. Sign up for a Webshare account at [https://www.webshare.io/](https://www.webshare.io/)
+2. Get your proxy credentials (username and password)
+3. Update `docker-compose.yml` to include your credentials:
+
+```yaml
+environment:
+  - WEBSHARE_PROXY_USERNAME=your-proxy-username
+  - WEBSHARE_PROXY_PASSWORD=your-proxy-password
+```
+
+### Usage
+
+- **Default behavior**: Requests are made directly without proxy (`withProxy: false` or omitted)
+- **With proxy**: Set `"withProxy": true` in your request body to route the request through Webshare proxy
+- The proxy is only used when both credentials are configured AND `withProxy` is set to `true`
 
 ## Error Handling
 The API always returns HTTP Code `200 OK`. Check the `error`, `details_error`, or `transcript_error` fields in the JSON response for any issues.

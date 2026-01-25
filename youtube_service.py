@@ -1,6 +1,8 @@
 from youtube_transcript_api import YouTubeTranscriptApi
+from youtube_transcript_api.proxies import WebshareProxyConfig
 from pytubefix import YouTube
 import re
+import os
 
 def extract_video_id(url):
     """
@@ -15,11 +17,11 @@ def extract_video_id(url):
         return query.group(1)
     return None
 
-def get_youtube_info(url):
+def get_youtube_info(url, with_proxy=False):
     response_data = {
         "video_id": None,
         "details": {},
-        "transcript": None,
+        # "transcript": None,
         "transcript_text": None,
         "error": None,
         "details_error": None,
@@ -51,11 +53,26 @@ def get_youtube_info(url):
 
     # Fetch Transcript
     try:
-        ytt_api = YouTubeTranscriptApi()
+        # Configure proxy only if explicitly requested and credentials are available
+        proxy_username = os.environ.get("WEBSHARE_PROXY_USERNAME")
+        proxy_password = os.environ.get("WEBSHARE_PROXY_PASSWORD")
+        
+        if with_proxy and proxy_username and proxy_password:
+            # Use Webshare proxy to avoid IP bans
+            ytt_api = YouTubeTranscriptApi(
+                proxy_config=WebshareProxyConfig(
+                    proxy_username=proxy_username,
+                    proxy_password=proxy_password,
+                )
+            )
+        else:
+            # Use without proxy (default behavior)
+            ytt_api = YouTubeTranscriptApi()
+        
         transcript_obj = ytt_api.fetch(video_id)
         transcript_list = transcript_obj.to_raw_data()
         
-        response_data["transcript"] = transcript_list
+        # response_data["transcript"] = transcript_list
         # Merge transcript text
         response_data["transcript_text"] = " ".join([item['text'] for item in transcript_list]).replace('\n', ' ')
     except Exception as e:
